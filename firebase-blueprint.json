@@ -1,0 +1,451 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator registry document",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global S2X Media branding, theme, header, footer, hero, about, contact, WhatsApp, SEO, and legal page configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "brandName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "supportingText": { "type": "string", "maxLength": 600 },
+        "websiteTitle": { "type": "string", "maxLength": 160 },
+        "metaDescription": { "type": "string", "maxLength": 400 },
+        "primaryLogoUrl": { "type": "string", "maxLength": 1000 },
+        "altLogoUrl": { "type": "string", "maxLength": 1000 },
+        "footerLogoUrl": { "type": "string", "maxLength": 1000 },
+        "faviconUrl": { "type": "string", "maxLength": 1000 },
+        "logoWidth": { "type": "number" },
+        "logoHeight": { "type": "number" },
+        "headerConfig": { "type": "object" },
+        "heroConfig": { "type": "object" },
+        "aboutConfig": { "type": "object" },
+        "processConfig": { "type": "object" },
+        "promoConfig": { "type": "object" },
+        "contactConfig": { "type": "object" },
+        "whatsappConfig": { "type": "object" },
+        "footerConfig": { "type": "object" },
+        "themeConfig": { "type": "object" },
+        "legalConfig": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "brandName", "updatedAt"]
+    },
+    "NavigationItem": {
+      "title": "NavigationItem",
+      "description": "Header and drawer navigation link item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "href": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "order": { "type": "number" },
+        "hasDropdown": { "type": "boolean" },
+        "visible": { "type": "boolean" }
+      },
+      "required": ["id", "label", "href", "order", "visible"]
+    },
+    "HomepageSection": {
+      "title": "HomepageSection",
+      "description": "Homepage section ordering, visibility, spacing, and typography overrides",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "key": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 600 },
+        "backgroundColor": { "type": "string", "maxLength": 32 },
+        "textColor": { "type": "string", "maxLength": 32 },
+        "spacing": { "type": "string", "enum": ["compact", "normal", "spacious"] },
+        "alignment": { "type": "string", "enum": ["left", "center", "right"] },
+        "order": { "type": "number" },
+        "visible": { "type": "boolean" },
+        "desktopHeadlineSize": { "type": "string", "maxLength": 32 },
+        "mobileHeadlineSize": { "type": "string", "maxLength": 32 },
+        "mobileNote": { "type": "string", "maxLength": 400 }
+      },
+      "required": ["id", "key", "order", "visible"]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Service category grouping (A-F)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 16 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 600 },
+        "iconName": { "type": "string", "maxLength": 64 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["id", "title", "slug", "order", "published"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Individual digital marketing, e-commerce, branding, SEO, or AI search service",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "iconName": { "type": "string", "maxLength": 64 },
+        "customIconUrl": { "type": "string", "maxLength": 1000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "shortDescription": { "type": "string", "maxLength": 400 },
+        "detailedDescription": { "type": "string", "maxLength": 4000 },
+        "benefits": { "type": "array" },
+        "relatedSlugs": { "type": "array" },
+        "ctaText": { "type": "string", "maxLength": 80 },
+        "pricingNote": { "type": "string", "maxLength": 120 },
+        "availabilityType": { "type": "string", "enum": ["available", "emerging_strategy"] },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["id", "categoryId", "title", "slug", "shortDescription", "availabilityType", "order", "published"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Portfolio case study or demonstration template",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "brandLogoUrl": { "type": "string", "maxLength": 1000 },
+        "industry": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 100 },
+        "projectTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "projectDescription": { "type": "string", "maxLength": 2000 },
+        "businessChallenge": { "type": "string", "maxLength": 2000 },
+        "marketingStrategy": { "type": "string", "maxLength": 2000 },
+        "servicesDelivered": { "type": "array" },
+        "coverImageUrl": { "type": "string", "maxLength": 1000 },
+        "galleryImages": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "externalUrl": { "type": "string", "maxLength": 1000 },
+        "results": { "type": "string", "maxLength": 1000 },
+        "isDemoTemplate": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["id", "brandName", "projectTitle", "slug", "isDemoTemplate", "featured", "order", "published"]
+    },
+    "BrandPartner": {
+      "title": "BrandPartner",
+      "description": "Uploaded genuine brand collaboration logo item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "logoUrl": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "websiteUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["id", "name", "logoUrl", "order", "published"]
+    },
+    "StatisticItem": {
+      "title": "StatisticItem",
+      "description": "Agency statistic counter item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "value": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "numericTarget": { "type": "number" },
+        "suffix": { "type": "string", "maxLength": 16 },
+        "heading": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "iconName": { "type": "string", "maxLength": 64 },
+        "order": { "type": "number" },
+        "visible": { "type": "boolean" }
+      },
+      "required": ["id", "value", "heading", "order", "visible"]
+    },
+    "IndustryItem": {
+      "title": "IndustryItem",
+      "description": "Industry vertical served by S2X Media",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "iconName": { "type": "string", "maxLength": 64 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["id", "name", "description", "order", "published"]
+    },
+    "TestimonialItem": {
+      "title": "TestimonialItem",
+      "description": "Client testimonial or clearly marked demo placeholder",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clientRole": { "type": "string", "maxLength": 120 },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "feedback": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "rating": { "type": "number" },
+        "date": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["id", "clientName", "brandName", "feedback", "rating", "isDemo", "order", "published"]
+    },
+    "OfferItem": {
+      "title": "OfferItem",
+      "description": "Promotional growth package with automatic expiry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "packageName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "price": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "discountPercent": { "type": "number" },
+        "description": { "type": "string", "maxLength": 1000 },
+        "inclusions": { "type": "array" },
+        "bannerUrl": { "type": "string", "maxLength": 1000 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "expiryDate": { "type": "string", "maxLength": 40 },
+        "ctaText": { "type": "string", "maxLength": 80 },
+        "ctaLink": { "type": "string", "maxLength": 500 },
+        "connectWhatsapp": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "packageName", "price", "active", "order"]
+    },
+    "InquiryItem": {
+      "title": "InquiryItem",
+      "description": "Client project inquiry lead stored in CRM",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "inquiryCode": { "type": "string", "maxLength": 32 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "whatsappNumber": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "websiteUrl": { "type": "string", "maxLength": 300 },
+        "industry": { "type": "string", "maxLength": 100 },
+        "requiredServices": { "type": "array" },
+        "monthlyBudget": { "type": "string", "maxLength": 80 },
+        "projectDetails": { "type": "string", "minLength": 5, "maxLength": 4000 },
+        "preferredContactMethod": { "type": "string", "enum": ["WhatsApp", "Email", "Phone Call"] },
+        "status": { "type": "string", "enum": ["New", "Contacted", "In Progress", "Converted", "Not Interested"] },
+        "internalNotes": { "type": "string", "maxLength": 4000 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "inquiryCode", "fullName", "businessName", "email", "whatsappNumber", "industry", "requiredServices", "monthlyBudget", "projectDetails", "preferredContactMethod", "status", "submittedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Insights & blog article",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "maxLength": 80 },
+        "excerpt": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 20000 },
+        "featuredImageUrl": { "type": "string", "maxLength": 1000 },
+        "tags": { "type": "array" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "metaDescription": { "type": "string", "maxLength": 360 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "readTime": { "type": "string", "maxLength": 32 },
+        "published": { "type": "boolean" },
+        "scheduledAt": { "type": "string", "maxLength": 40 },
+        "publishedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "title", "slug", "category", "content", "published"]
+    },
+    "BlogCategory": {
+      "title": "BlogCategory",
+      "description": "Insights blog category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "name", "slug", "order"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question accordion entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "question": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["id", "question", "answer", "order", "published"]
+    },
+    "SocialLink": {
+      "title": "SocialLink",
+      "description": "Agency social media channel configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "url": { "type": "string", "maxLength": 500 },
+        "iconName": { "type": "string", "maxLength": 64 },
+        "customIconUrl": { "type": "string", "maxLength": 1000 },
+        "order": { "type": "number" },
+        "enabled": { "type": "boolean" }
+      },
+      "required": ["id", "platform", "order", "enabled"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Uploaded Firebase Storage asset record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slot": { "type": "string", "maxLength": 80 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "sizeBytes": { "type": "number" },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slot", "url", "uploadedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Admin activity audit log entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "targetCollection": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "action", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role verification records"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated from public read"
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site configuration and appearance settings"
+    },
+    "/navigation/{navId}": {
+      "schema": { "$ref": "#/entities/NavigationItem" },
+      "description": "Navigation bar and drawer links"
+    },
+    "/homepage_sections/{sectionId}": {
+      "schema": { "$ref": "#/entities/HomepageSection" },
+      "description": "Homepage section layout, visibility, and content overrides"
+    },
+    "/service_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ServiceCategory" },
+      "description": "Service categories A through F"
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Agency service offerings and detail content"
+    },
+    "/portfolio/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "Portfolio projects and demonstration templates"
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/BrandPartner" },
+      "description": "Genuine brand partner logos"
+    },
+    "/statistics/{statId}": {
+      "schema": { "$ref": "#/entities/StatisticItem" },
+      "description": "Animated agency statistic cards"
+    },
+    "/industries/{industryId}": {
+      "schema": { "$ref": "#/entities/IndustryItem" },
+      "description": "Industries served by S2X Media"
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/TestimonialItem" },
+      "description": "Client testimonials and demo placeholders"
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/OfferItem" },
+      "description": "Promotional growth offers with expiry dates"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/InquiryItem" },
+      "description": "Private CRM lead inquiries from contact form"
+    },
+    "/blogs/{blogId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Blog articles and insights"
+    },
+    "/blog_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/BlogCategory" },
+      "description": "Blog post categories"
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Frequently asked questions"
+    },
+    "/social_links/{socialId}": {
+      "schema": { "$ref": "#/entities/SocialLink" },
+      "description": "Configured social media links"
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Uploaded Firebase Storage asset index"
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Admin activity logs"
+    }
+  }
+}

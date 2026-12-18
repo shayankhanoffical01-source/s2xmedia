@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --s2x-primary: #171717;
+  --s2x-secondary: #D8D0C1;
+  --s2x-accent: #B58A3A;
+  --s2x-bg: #FFFFFF;
+  --s2x-surface: #FAF9F6;
+  --s2x-soft: #F3F3F3;
+  --s2x-text: #171717;
+  --s2x-heading: #171717;
+  --s2x-btn-bg: #B58A3A;
+  --s2x-btn-text: #FFFFFF;
+  --s2x-hover: #9A722B;
+  --s2x-font: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --s2x-card-radius: 12px;
+  --s2x-btn-radius: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--s2x-font);
+  background-color: var(--s2x-bg);
+  color: var(--s2x-text);
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--s2x-font);
+  background-color: var(--s2x-bg);
+  color: var(--s2x-text);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes subtle-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-brand-marquee {
+  display: flex;
+  width: max-content;
+  animation: subtle-marquee 28s linear infinite;
+}
+
+.animate-brand-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-brand-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

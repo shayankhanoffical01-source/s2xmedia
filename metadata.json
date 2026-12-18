@@ -1,0 +1,6 @@
+{
+  "name": "S2X Media",
+  "description": "Full-service digital marketing and e-commerce growth agency platform with dynamic CMS, portfolio showcase, lead CRM, and private admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
